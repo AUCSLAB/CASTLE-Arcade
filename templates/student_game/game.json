@@ -1,0 +1,9 @@
+{
+    "title": "My Arcade Game",
+    "author": "Student Name",
+    "description": "Collect the gold coins and earn points.",
+    "controls": "Joystick: Move",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py"
+}

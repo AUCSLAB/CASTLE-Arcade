@@ -1,0 +1,10 @@
+{
+    "title": "Asteroids",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Destroy asteroids and survive.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

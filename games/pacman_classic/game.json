@@ -1,0 +1,10 @@
+{
+    "title": "Pac-Man",
+    "author": "MathMark / CASTLE adaptation",
+    "description": "Navigate the maze, collect pellets and avoid ghosts.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/MathMark/PacMan"
+}

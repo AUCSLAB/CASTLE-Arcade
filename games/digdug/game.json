@@ -1,0 +1,10 @@
+{
+    "title": "Dig Dug",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Dig tunnels and defeat enemies.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

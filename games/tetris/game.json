@@ -1,0 +1,10 @@
+{
+    "title": "Tetris",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Stack blocks and clear lines.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

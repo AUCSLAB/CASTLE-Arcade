@@ -1,0 +1,119 @@
+#!/usr/bin/python3
+
+
+import json
+import shutil
+import tempfile
+import sys
+import os
+import re
+from pathlib import Path
+
+DESTINATION = Path("/opt/castle-arcade/games")
+
+
+def main():
+    if os.geteuid() != 0:
+        print("Please run with sudo.")
+        return
+
+    if len(sys.argv) != 2:
+        print("Usage: sudo arcade-import /path/to/usb")
+        return
+
+    source = Path(sys.argv[1]) / "games"
+
+    if source.is_symlink() or not source.is_dir():
+        print("No games folder found on USB.")
+        return
+
+    if (
+        not DESTINATION.is_dir()
+        or (
+            Path("/etc/castle-arcade/require-game-mount").exists()
+            and not os.path.ismount(DESTINATION)
+        )
+    ):
+        print("Game storage is not mounted.")
+        return
+
+    imported = 0
+
+    for game in sorted(source.iterdir()):
+
+        if game.is_symlink() or not game.is_dir():
+            continue
+
+        if not re.fullmatch(r"[a-zA-Z0-9_-]+", game.name):
+            print("Invalid folder name:", game.name)
+            continue
+
+        # reject symlinks and special files
+        if any(
+            p.is_symlink() or
+            not (p.is_file() or p.is_dir())
+            for p in game.rglob("*")
+        ):
+            print("Invalid files:", game.name)
+            continue
+
+        metadata = game / "game.json"
+        entrypoint = game / "main.py"
+        target = DESTINATION / game.name
+
+        if not metadata.is_file() or not entrypoint.is_file():
+            print("Missing required files:", game.name)
+            continue
+
+        try:
+            with metadata.open() as file:
+                info = json.load(file)
+
+            if not isinstance(info, dict):
+                raise ValueError("Invalid metadata")
+
+            for field in ("title", "author"):
+                if not isinstance(info.get(field), str):
+                    raise ValueError("Invalid " + field)
+
+        except (ValueError, OSError):
+            print("Invalid game.json:", game.name)
+            continue
+
+        if target.exists():
+            print("Already installed:", game.name)
+            continue
+
+        print("Importing:", info["title"])
+
+        # prepare game before making it visible
+        try:
+            with tempfile.TemporaryDirectory(
+                prefix=".import-", dir=DESTINATION
+            ) as temp:
+
+                staged = Path(temp) / "game"
+                shutil.copytree(game, staged)
+
+                os.chown(staged, 0, 0)
+                staged.chmod(0o755)
+
+                for item in staged.rglob("*"):
+                    os.chown(item, 0, 0)
+                    item.chmod(
+                        0o755 if item.is_dir() else 0o644
+                    )
+
+                staged.rename(target)
+
+        except OSError as error:
+            print("Import failed:", game.name, error)
+            continue
+
+        imported += 1
+
+    print(f"\nImport complete: {imported} new games installed.")
+
+
+if __name__ == "__main__":
+    main()

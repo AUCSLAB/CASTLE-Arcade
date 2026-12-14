@@ -1,0 +1,10 @@
+{
+    "title": "Tic-Tac-Toe",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Play against a friend or the computer.",
+    "version": "1.0",
+    "players": 2,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

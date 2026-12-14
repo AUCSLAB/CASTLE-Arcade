@@ -1,0 +1,1 @@
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="16c0", ATTRS{idProduct}=="0482", ENV{ID_INPUT_KEYBOARD}=="1", GROUP="arcade-controls", MODE="0660"

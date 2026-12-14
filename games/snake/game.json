@@ -1,0 +1,8 @@
+{
+    "title": "Snake",
+    "author": "CASTLE Lab",
+    "description": "Eat food, grow longer and avoid collisions.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py"
+}

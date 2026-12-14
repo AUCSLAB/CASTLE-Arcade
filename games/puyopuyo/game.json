@@ -1,0 +1,10 @@
+{
+    "title": "Puyo Puyo",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Match colored pieces.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

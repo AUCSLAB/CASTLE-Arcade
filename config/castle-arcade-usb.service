@@ -1,0 +1,9 @@
+[Unit]
+Description=CASTLE Arcade USB Game Importer
+RequiresMountsFor=/opt/castle-arcade/games
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/arcade-usb-import
+PrivateMounts=yes
+TimeoutStartSec=300

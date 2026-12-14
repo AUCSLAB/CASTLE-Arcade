@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -e
+
+if [[ -f /etc/lightdm/lightdm.conf.d/50-castle-arcade.conf ]]; then
+    mv /etc/lightdm/lightdm.conf.d/50-castle-arcade.conf \
+       /etc/lightdm/lightdm.conf.d/50-castle-arcade.conf.disabled
+fi
+
+echo "Development mode enabled. Reboot to return to login screen."

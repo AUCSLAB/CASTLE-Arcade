@@ -1,0 +1,10 @@
+{
+    "title": "Missile Command",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Defend your cities.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

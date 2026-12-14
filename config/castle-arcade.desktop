@@ -1,0 +1,6 @@
+[Desktop Entry]
+Name=CASTLE Arcade
+Comment=CASTLE Student Game System
+Exec=/bin/bash /opt/castle-arcade/scripts/start-arcade.sh
+Type=Application
+DesktopNames=CASTLE

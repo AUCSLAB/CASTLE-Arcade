@@ -1,0 +1,10 @@
+#!/bin/bash
+
+set -e
+
+if [[ -f /etc/lightdm/lightdm.conf.d/50-castle-arcade.conf.disabled ]]; then
+    mv /etc/lightdm/lightdm.conf.d/50-castle-arcade.conf.disabled \
+       /etc/lightdm/lightdm.conf.d/50-castle-arcade.conf
+fi
+
+echo "Arcade mode enabled. Reboot to launch CASTLE Arcade."

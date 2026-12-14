@@ -1,0 +1,10 @@
+{
+    "title": "Torpedo Attack",
+    "author": "yahayuta / CASTLE adaptation",
+    "description": "Time your shots to hit ships.",
+    "version": "1.0",
+    "players": 1,
+    "entrypoint": "main.py",
+    "license": "MIT",
+    "source": "https://github.com/yahayuta/pygame_samples"
+}

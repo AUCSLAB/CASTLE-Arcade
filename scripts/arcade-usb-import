@@ -1,0 +1,64 @@
+#!/bin/bash
+
+set -euo pipefail
+
+# USB importing must be configured by an administrator
+if [[ ! -s /etc/castle-arcade/usb-uuid ]]; then
+    exit 0
+fi
+
+uuid=$(cat /etc/castle-arcade/usb-uuid)
+device="/dev/disk/by-uuid/$uuid"
+state="/run/castle-arcade-usb-imported"
+mount_dir="/run/castle-arcade-usb"
+
+# reset when the approved USB is removed
+if [[ ! -b "$device" ]]; then
+    rm -f "$state"
+    exit 0
+fi
+
+# process only once per insertion
+if [[ -f "$state" ]]; then
+    exit 0
+fi
+
+# verify USB transport
+disk=$(lsblk -ndo PKNAME "$device")
+
+if [[ -z "$disk" ]]; then
+    exit 0
+fi
+
+if [[ "$(lsblk -ndo TRAN "/dev/$disk")" != "usb" ]]; then
+    exit 0
+fi
+
+# make sure game storage is available
+if [[ -f /etc/castle-arcade/require-game-mount ]] &&
+   ! mountpoint -q /opt/castle-arcade/games; then
+    exit 1
+fi
+
+mkdir -p "$mount_dir"
+
+# mount USB read-only
+mount -t vfat -o ro,nosuid,nodev,noexec \
+    "$device" "$mount_dir"
+
+trap 'umount "$mount_dir"' EXIT
+
+# require prepared USB structure
+if [[ ! -d "$mount_dir/games" ]]; then
+    touch "$state"
+    exit 0
+fi
+
+echo "CASTLE Arcade USB detected"
+
+/usr/bin/flock /run/castle-arcade-import.lock \
+    /usr/local/sbin/arcade-import "$mount_dir"
+
+touch "$state"
+
+echo "CASTLE Arcade USB import finished"
